@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Pricing from "@/components/Pricing";
+import OfflineToOnline from "@/components/OfflineToOnline";
 import About from "@/components/About";
 import Process from "@/components/Process";
 import Founder from "@/components/Founder";
@@ -21,6 +22,7 @@ export default function Home() {
         <Hero />
         <Services />
         <Pricing />
+        <OfflineToOnline />
         <About />
         <Process />
         <Founder />
