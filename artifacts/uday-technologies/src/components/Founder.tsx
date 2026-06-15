@@ -5,66 +5,87 @@ import { FaLinkedinIn } from "react-icons/fa";
 
 const ease = [0.16, 1, 0.3, 1];
 
-const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => (
-  <motion.div
-    initial={{ filter: "blur(4px)", translateY: -8, opacity: 0 }}
-    whileInView={{ filter: "blur(0px)", translateY: 0, opacity: 1 }}
-    viewport={{ once: true }}
-    transition={{ delay, duration: 0.8, ease }}
-    className={className}
-  >
-    {children}
-  </motion.div>
-);
+const tags = ["Dropshipping Expert", "Web Developer", "AI & Workflow Specialist"];
 
 export default function Founder() {
   return (
     <section id="founder" className="py-14 md:py-24 bg-background">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#050505] md:grid md:grid-cols-2">
-          <FadeIn className="relative min-h-[300px] flex items-center justify-center p-10"
-            style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.04) 0%, transparent 70%)" } as React.CSSProperties}
+          {/* Left — avatar */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease }}
+            className="relative min-h-[300px] flex items-center justify-center p-10 overflow-hidden"
           >
-            <div className="flex flex-col items-center text-center">
-              <div
-                className="w-28 h-28 rounded-full border border-white/15 flex items-center justify-center mb-5 text-4xl font-bold text-white/20 tracking-tighter"
+            {/* animated orb behind avatar */}
+            <div
+              className="absolute inset-0 opacity-[0.07] pointer-events-none"
+              style={{
+                background: "radial-gradient(ellipse at 50% 50%, rgba(180,120,255,1), transparent 70%)",
+                filter: "blur(40px)",
+                animation: "blob-morph-2 14s ease-in-out infinite",
+              }}
+            />
+
+            {/* floating ring */}
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="absolute w-48 h-48 rounded-full border border-white/8"
+              style={{ borderStyle: "dashed" }}
+            />
+            <motion.div
+              animate={{ rotate: -360 }}
+              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+              className="absolute w-64 h-64 rounded-full border border-white/5"
+            />
+
+            <div className="relative flex flex-col items-center text-center">
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="w-28 h-28 rounded-full border border-white/15 flex items-center justify-center mb-5 text-3xl font-bold text-white/25 tracking-tighter relative overflow-hidden"
                 style={{ background: "rgba(255,255,255,0.04)" }}
               >
+                <div className="absolute inset-0 bg-gradient-to-br from-white/6 to-transparent" />
                 SS
-              </div>
+              </motion.div>
               <p className="font-semibold text-white text-lg tracking-tight">Saksham Singh</p>
               <p className="text-sm text-white/40 mt-1">Founder & Owner</p>
               <div className="flex items-center gap-3 mt-5">
-                <a
-                  href="https://www.instagram.com/thesakshxmsingh?igsh=ZzBmeTU2dzVoeWQw"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/50 hover:text-white hover:border-white/30 transition-colors"
-                  data-testid="link-founder-instagram"
-                >
-                  <SiInstagram size={15} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/saksham-singh-ba591638a"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/50 hover:text-white hover:border-white/30 transition-colors"
-                  data-testid="link-founder-linkedin"
-                >
-                  <FaLinkedinIn size={15} />
-                </a>
-                <a
-                  href="mailto:sakshamsingh.gj14@gmail.com"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/50 hover:text-white hover:border-white/30 transition-colors"
-                  data-testid="link-founder-email"
-                >
-                  <Mail size={15} />
-                </a>
+                {[
+                  { href: "https://www.instagram.com/thesakshxmsingh", Icon: SiInstagram, label: "Instagram" },
+                  { href: "https://www.linkedin.com/in/saksham-singh-ba591638a", Icon: FaLinkedinIn, label: "LinkedIn" },
+                  { href: "mailto:sakshamsingh.gj14@gmail.com", Icon: Mail, label: "Email" },
+                ].map(({ href, Icon, label }) => (
+                  <motion.a
+                    key={label}
+                    href={href}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/12 text-white/45 hover:text-white hover:border-white/30 transition-all duration-300"
+                    whileHover={{ scale: 1.15, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    data-testid={`link-founder-${label.toLowerCase()}`}
+                  >
+                    <Icon size={15} />
+                  </motion.a>
+                ))}
               </div>
             </div>
-          </FadeIn>
+          </motion.div>
 
-          <FadeIn delay={0.15} className="flex flex-col justify-center p-7 sm:p-10 md:p-14">
+          {/* Right — bio */}
+          <motion.div
+            initial={{ opacity: 0, x: 30, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: 0.15, ease }}
+            className="flex flex-col justify-center p-7 sm:p-10 md:p-14"
+          >
             <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-white/40">Founder</p>
             <h2 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Built by someone who ships.
@@ -75,21 +96,31 @@ export default function Founder() {
             <p className="mt-4 leading-relaxed text-white/45">
               He builds digital solutions that grow brands and optimises AI processes for better, measurable results. When you work with Uday Technologies, you work directly with Saksham.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <span className="border border-white/15 rounded-full px-4 py-1.5 text-xs font-medium text-white/50">Dropshipping Expert</span>
-              <span className="border border-white/15 rounded-full px-4 py-1.5 text-xs font-medium text-white/50">Web Developer</span>
-              <span className="border border-white/15 rounded-full px-4 py-1.5 text-xs font-medium text-white/50">AI & Workflow Specialist</span>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {tags.map((tag, i) => (
+                <motion.span
+                  key={tag}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 + i * 0.08, duration: 0.5, ease }}
+                  className="border border-white/12 rounded-full px-4 py-1.5 text-xs font-medium text-white/45 hover:text-white/70 hover:border-white/22 transition-colors duration-200"
+                >
+                  {tag}
+                </motion.span>
+              ))}
             </div>
-            <a
+            <motion.a
               href="https://wa.me/918962890425?text=Hi%20Saksham!%20I%20want%20a%20free%20consultation."
               target="_blank"
               rel="noreferrer"
-              className="mt-8 inline-flex w-fit rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+              className="mt-8 inline-flex w-fit rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10 hover:border-white/35 hover:scale-[1.02]"
+              whileHover={{ boxShadow: "0 0 20px rgba(255,255,255,0.08)" }}
               data-testid="link-talk-saksham-founder"
             >
               Talk to Saksham
-            </a>
-          </FadeIn>
+            </motion.a>
+          </motion.div>
         </div>
       </div>
     </section>
