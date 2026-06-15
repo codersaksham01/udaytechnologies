@@ -47,11 +47,17 @@ export default function Founder() {
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="w-28 h-28 rounded-full border border-white/15 flex items-center justify-center mb-5 text-3xl font-bold text-white/25 tracking-tighter relative overflow-hidden"
-                style={{ background: "rgba(255,255,255,0.04)" }}
+                className="w-36 h-36 rounded-full border-2 border-white/20 mb-5 relative overflow-hidden"
+                style={{ boxShadow: "0 0 0 4px rgba(255,255,255,0.04), 0 0 30px rgba(120,80,255,0.18)" }}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-white/6 to-transparent" />
-                SS
+                <img
+                  src="/saksham.png"
+                  alt="Saksham Singh — Founder, Uday Technologies"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: "center 8%" }}
+                />
+                {/* subtle inner vignette so edges blend into dark card */}
+                <div className="absolute inset-0 rounded-full" style={{ boxShadow: "inset 0 0 18px rgba(0,0,0,0.45)" }} />
               </motion.div>
               <p className="font-semibold text-white text-lg tracking-tight">Saksham Singh</p>
               <p className="text-sm text-white/40 mt-1">Founder & Owner</p>
