@@ -20,30 +20,6 @@ function Logo({ onClick }: { onClick: () => void }) {
       className="flex items-center gap-2.5 group focus:outline-none"
       aria-label="Uday Technologies — scroll to top"
     >
-      {/* UT monogram badge */}
-      <div className="relative h-8 w-8 rounded-[8px] flex items-center justify-center overflow-hidden">
-        {/* gradient background */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "linear-gradient(135deg, rgba(100,60,220,0.9) 0%, rgba(50,100,240,0.9) 100%)",
-          }}
-        />
-        {/* subtle inner highlight */}
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            background: "linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 60%)",
-          }}
-        />
-        <span
-          className="relative z-10 text-[13px] font-black tracking-[-0.04em] text-white"
-          style={{ textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}
-        >
-          UT
-        </span>
-      </div>
-
       {/* Wordmark */}
       <div className="flex items-baseline gap-[3px]">
         <span

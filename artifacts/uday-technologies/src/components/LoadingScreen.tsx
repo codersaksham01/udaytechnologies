@@ -85,45 +85,6 @@ export default function LoadingScreen({ onComplete }: Props) {
             transition={{ duration: 0.9, ease }}
             className="flex flex-col items-center gap-5 mb-14"
           >
-            {/* UT monogram — animated glow ring */}
-            <motion.div
-              className="relative flex items-center justify-center"
-              animate={{ scale: [1, 1.06, 1] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            >
-              {/* Outer glow ring */}
-              <motion.div
-                className="absolute rounded-[20px]"
-                animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.12, 1] }}
-                transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                style={{
-                  inset: -6,
-                  background: "transparent",
-                  border: "1px solid rgba(120,80,255,0.4)",
-                  filter: "blur(2px)",
-                }}
-              />
-              {/* Badge */}
-              <div
-                className="relative h-20 w-20 rounded-[18px] flex items-center justify-center overflow-hidden"
-                style={{
-                  background: "linear-gradient(135deg, rgba(100,60,220,0.95) 0%, rgba(50,100,240,0.95) 100%)",
-                  boxShadow: "0 0 40px rgba(100,60,220,0.35), inset 0 1px 0 rgba(255,255,255,0.2)",
-                }}
-              >
-                <div
-                  className="absolute inset-0 opacity-30"
-                  style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 60%)" }}
-                />
-                <span
-                  className="relative z-10 text-3xl font-black tracking-[-0.04em] text-white"
-                  style={{ textShadow: "0 2px 8px rgba(0,0,0,0.4)" }}
-                >
-                  UT
-                </span>
-              </div>
-            </motion.div>
-
             <div className="flex items-center gap-2">
               <motion.span
                 initial={{ opacity: 0, x: -10 }}
