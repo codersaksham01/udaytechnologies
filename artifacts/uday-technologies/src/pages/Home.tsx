@@ -3,13 +3,15 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Pricing from "@/components/Pricing";
 import OfflineToOnline from "@/components/OfflineToOnline";
-import About from "@/components/About";
+import WhyUs from "@/components/WhyUs";
 import Process from "@/components/Process";
+import About from "@/components/About";
 import Founder from "@/components/Founder";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import SectionDivider from "@/components/SectionDivider";
 
 export default function Home() {
   return (
@@ -20,13 +22,22 @@ export default function Home() {
       <Navbar />
       <main id="main-content">
         <Hero />
+        <SectionDivider label="Services" />
         <Services />
+        <SectionDivider label="Pricing" />
         <Pricing />
+        <SectionDivider />
         <OfflineToOnline />
-        <About />
+        <SectionDivider label="How we work" />
         <Process />
+        <SectionDivider label="Why us" />
+        <WhyUs />
+        <SectionDivider label="About" />
+        <About />
         <Founder />
+        <SectionDivider label="Testimonials" />
         <Testimonials />
+        <SectionDivider label="Contact" />
         <Contact />
         <Footer />
       </main>
