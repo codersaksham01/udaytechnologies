@@ -85,13 +85,43 @@ export default function LoadingScreen({ onComplete }: Props) {
             transition={{ duration: 0.9, ease }}
             className="flex flex-col items-center gap-5 mb-14"
           >
+            {/* UT monogram — animated glow ring */}
             <motion.div
-              animate={{ rotate: [0, 360] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-              className="relative"
+              className="relative flex items-center justify-center"
+              animate={{ scale: [1, 1.06, 1] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             >
-              <div className="absolute inset-0 rounded-full" style={{ boxShadow: "0 0 30px rgba(120,80,255,0.3)", animation: "glow-pulse 2s ease-in-out infinite" }} />
-              <img src="/logo.png" alt="Uday Technologies" className="h-16 w-16 object-contain relative z-10" style={{ animation: "none" }} />
+              {/* Outer glow ring */}
+              <motion.div
+                className="absolute rounded-[20px]"
+                animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.12, 1] }}
+                transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                style={{
+                  inset: -6,
+                  background: "transparent",
+                  border: "1px solid rgba(120,80,255,0.4)",
+                  filter: "blur(2px)",
+                }}
+              />
+              {/* Badge */}
+              <div
+                className="relative h-20 w-20 rounded-[18px] flex items-center justify-center overflow-hidden"
+                style={{
+                  background: "linear-gradient(135deg, rgba(100,60,220,0.95) 0%, rgba(50,100,240,0.95) 100%)",
+                  boxShadow: "0 0 40px rgba(100,60,220,0.35), inset 0 1px 0 rgba(255,255,255,0.2)",
+                }}
+              >
+                <div
+                  className="absolute inset-0 opacity-30"
+                  style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 60%)" }}
+                />
+                <span
+                  className="relative z-10 text-3xl font-black tracking-[-0.04em] text-white"
+                  style={{ textShadow: "0 2px 8px rgba(0,0,0,0.4)" }}
+                >
+                  UT
+                </span>
+              </div>
             </motion.div>
 
             <div className="flex items-center gap-2">
@@ -99,7 +129,13 @@ export default function LoadingScreen({ onComplete }: Props) {
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3, duration: 0.6, ease }}
-                className="text-2xl font-bold tracking-tight text-white"
+                className="text-2xl font-bold tracking-tight"
+                style={{
+                  background: "linear-gradient(135deg, white 30%, rgba(255,255,255,0.75) 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
               >
                 Uday
               </motion.span>
@@ -107,7 +143,7 @@ export default function LoadingScreen({ onComplete }: Props) {
                 initial={{ opacity: 0, x: 10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.4, duration: 0.6, ease }}
-                className="text-2xl font-bold tracking-tight text-white/40"
+                className="text-2xl font-semibold tracking-tight text-white/35"
               >
                 Technologies
               </motion.span>
