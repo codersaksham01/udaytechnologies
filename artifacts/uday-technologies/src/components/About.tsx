@@ -1,61 +1,64 @@
-import React from "react";
 import { motion } from "framer-motion";
+
+const ease = [0.16, 1, 0.3, 1];
+
+const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => (
+  <motion.div
+    initial={{ filter: "blur(4px)", translateY: -8, opacity: 0 }}
+    whileInView={{ filter: "blur(0px)", translateY: 0, opacity: 1 }}
+    viewport={{ once: true }}
+    transition={{ delay, duration: 0.8, ease }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
 
 export default function About() {
   return (
-    <section id="about" className="py-24 relative overflow-hidden">
-      {/* Decorative background elements */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/10 rounded-full blur-[100px] -translate-y-1/2 -translate-x-1/2" />
-      
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
+    <section id="about" className="py-14 md:py-24 bg-background">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#050505] md:grid md:grid-cols-2">
+          <FadeIn className="relative min-h-[260px] flex items-end p-7 sm:p-10 md:p-14"
+            style={{
+              background: "radial-gradient(ellipse at 30% 60%, rgba(255,255,255,0.04) 0%, transparent 70%)",
+            } as React.CSSProperties}
           >
-            <h2 className="text-3xl md:text-5xl font-bold mb-6">
-              Empowering Brands for the <span className="text-gradient">Digital Era</span>
-            </h2>
-            <div className="h-1 w-20 bg-secondary mb-8 rounded-full" />
-            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              Uday Technologies is a forward-thinking digital agency that bridges the gap between technology and business growth. Founded with a passion to empower brands digitally, we specialize in creating immersive web experiences, AI-powered solutions, and data-driven marketing strategies.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              We don't just build websites — we build digital ecosystems that grow with your brand. Our approach combines cutting-edge technology with strategic business insights to deliver measurable results.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
-            <div className="aspect-square md:aspect-video lg:aspect-square rounded-3xl overflow-hidden glass-panel p-2">
-              <div className="w-full h-full rounded-2xl bg-card/50 flex items-center justify-center relative overflow-hidden">
-                {/* Abstract visual representing tech/growth */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 mix-blend-overlay" />
-                <div className="w-full h-full absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-40 mix-blend-luminosity" />
-                
-                <div className="relative z-10 flex flex-col items-center justify-center p-8 text-center">
-                  <div className="w-24 h-24 mb-6 rounded-full bg-background border border-white/10 flex items-center justify-center shadow-[0_0_30px_rgba(2,136,209,0.3)]">
-                    <img src="/logo.png" alt="Uday Technologies Logo" className="w-16 h-auto" />
+            <div className="w-full">
+              <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-white/40 mb-3">Since 2024</p>
+              <div className="grid grid-cols-2 gap-6">
+                {[["60+", "Clients served"], ["4.9★", "Average rating"], ["12+", "Cities in India"], ["2 hrs", "Avg response"]].map(([n, l]) => (
+                  <div key={l}>
+                    <div className="text-2xl font-bold text-white tracking-tight">{n}</div>
+                    <div className="text-xs text-white/35 mt-0.5">{l}</div>
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-2">New Beginnings</h3>
-                  <p className="text-primary-foreground/80">Growth and Radiance</p>
-                </div>
+                ))}
               </div>
             </div>
-            
-            {/* Floating stats card */}
-            <div className="absolute -bottom-8 -left-8 glass-panel p-6 rounded-2xl shadow-2xl animate-bounce" style={{ animationDuration: '3s' }}>
-              <div className="text-4xl font-black text-secondary mb-1">100%</div>
-              <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Commitment to Quality</div>
-            </div>
-          </motion.div>
+          </FadeIn>
+
+          <FadeIn delay={0.15} className="flex flex-col justify-center p-7 sm:p-10 md:p-14">
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-white/40">Story</p>
+            <h2 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
+              Refused to wait.
+            </h2>
+            <p className="mt-5 leading-relaxed text-white/45">
+              Great digital work should not be out of reach. Uday Technologies exists to get small teams and growing brands online with speed, transparency, and code you own. We are founder-led, not agency-bloated — you work directly with the people who ship.
+            </p>
+            <blockquote className="mt-6 border-l-2 border-white/25 pl-5 text-base italic leading-relaxed text-white/55">
+              "We don't just build products — we build what our clients need to grow."
+              <footer className="mt-2 text-sm not-italic text-white/35">— Saksham Singh, Founder</footer>
+            </blockquote>
+            <a
+              href="https://wa.me/918962890425?text=Hi%20Saksham!%20I%20want%20a%20free%20consultation."
+              target="_blank"
+              rel="noreferrer"
+              className="mt-10 inline-flex w-fit rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+              data-testid="link-talk-saksham"
+            >
+              Talk to Saksham
+            </a>
+          </FadeIn>
         </div>
       </div>
     </section>

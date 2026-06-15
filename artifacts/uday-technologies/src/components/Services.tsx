@@ -1,198 +1,120 @@
-import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Globe, Code2, Megaphone, PenTool, ShoppingBag, Bot, Smartphone, Store } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Globe, Smartphone, ShoppingBag, Palette, Megaphone, Bot } from "lucide-react";
+
+const ease = [0.16, 1, 0.3, 1];
+
+const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => (
+  <motion.div
+    initial={{ filter: "blur(4px)", translateY: -8, opacity: 0 }}
+    whileInView={{ filter: "blur(0px)", translateY: 0, opacity: 1 }}
+    viewport={{ once: true }}
+    transition={{ delay, duration: 0.8, ease }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+const WA = "https://wa.me/918962890425?text=Hi%2C%20I'm%20interested%20in%20your%20services.";
 
 const services = [
   {
-    title: "Complete Website Development Package",
-    icon: <Globe size={32} />,
-    description: "End-to-end website development with custom design, responsive layouts, SEO optimization, and performance tuning. Includes free domain for 1 year, SSL certificate, hosting setup, and post-launch support. Your brand, perfectly built.",
-    price: "₹7,000",
-    buttonText: "Get Started",
-    whatsappText: "Hi, I'm interested in the Complete Website Development Package"
+    icon: Globe,
+    title: "Website Design & Development",
+    desc: "Custom React websites — mobile-first, SEO-optimised, built to convert. Includes free domain for 1 year and post-launch support.",
+    price: "from ₹7,000",
+    wa: "https://wa.me/918962890425?text=Hi%2C%20I%20need%20a%20website%20developed.",
   },
   {
-    title: "Custom Website Design",
-    icon: <Code2 size={32} />,
-    description: "Bespoke UI/UX design crafted to reflect your brand personality. Pixel-perfect Figma to code implementation, mobile-first approach, and conversion-optimized layouts.",
-    price: "Custom",
-    buttonText: "WhatsApp Us",
-    whatsappText: "Hi, I'm interested in Custom Website Design"
-  },
-  {
-    title: "Meta Ads (Facebook & Instagram)",
-    icon: <Megaphone size={32} />,
-    description: "Data-driven Meta advertising campaigns that deliver measurable ROI. From audience research and creative strategy to A/B testing and performance optimization — we make every rupee count.",
-    price: "Starting from ₹5,000",
-    buttonText: "Discuss Pricing on WhatsApp",
-    whatsappText: "Hi, I want to discuss Meta Ads pricing"
-  },
-  {
-    title: "Logo Designing",
-    icon: <PenTool size={32} />,
-    description: "Memorable, scalable logos that capture your brand essence. Includes multiple concepts, revisions, and final files in all formats (PNG, SVG, PDF). Your identity, crafted to last.",
-    price: "Starting ₹199",
-    buttonText: "Design My Logo",
-    whatsappText: "Hi, I need a Logo Design"
-  },
-  {
-    title: "Shopify Store Management",
-    icon: <ShoppingBag size={32} />,
-    description: "Complete Shopify store setup and ongoing management — product listings, inventory, theme customization, app integrations, and performance reporting.",
-    price: "₹2,999/month onwards",
-    buttonText: "Manage My Store",
-    whatsappText: "Hi, I need help with Shopify Store Management"
-  },
-  {
-    title: "AI Automations & Workflows",
-    icon: <Bot size={32} />,
-    description: "Custom AI-powered automation solutions that eliminate repetitive tasks and supercharge your operations. From chatbots to workflow orchestration, we tune AI to work exactly the way your business needs.",
-    price: "₹12,999 onwards",
-    buttonText: "Automate My Business",
-    whatsappText: "Hi, I want to learn about AI Automations"
-  },
-  {
+    icon: Smartphone,
     title: "Mobile App Development",
-    icon: <Smartphone size={32} />,
-    description: "Native and cross-platform mobile apps built for performance, scalability, and beautiful UX. iOS & Android development with ongoing support and App Store/Play Store deployment.",
-    price: "₹25,000 onwards",
-    buttonText: "Build My App",
-    whatsappText: "Hi, I'm looking for Mobile App Development"
+    desc: "High-performance iOS and Android apps. End-to-end development including App Store and Play Store deployment.",
+    price: "from ₹25,000",
+    wa: "https://wa.me/918962890425?text=Hi%2C%20I%20need%20a%20mobile%20app%20built.",
   },
   {
-    title: "Complete Offline to Online Business Transformation",
-    icon: <Store size={32} />,
-    description: "Your full digital debut — from strategy and branding to website, social media setup, Google Business listing, and digital marketing launch. Transform your brick-and-mortar presence into a thriving online business.",
-    price: "₹10,000 onwards",
-    buttonText: "Transform My Business",
-    whatsappText: "Hi, I'm ready for the Offline to Online Business Transformation"
-  }
+    icon: ShoppingBag,
+    title: "Shopify Store Management",
+    desc: "Complete Shopify setup and ongoing management — products, inventory, theme customisation, integrations, and performance reporting.",
+    price: "from ₹2,999/mo",
+    wa: "https://wa.me/918962890425?text=Hi%2C%20I%20need%20help%20with%20Shopify.",
+  },
+  {
+    icon: Palette,
+    title: "Logo & Brand Design",
+    desc: "Memorable, scalable logos that capture your brand essence. Multiple concepts, revisions, final files in PNG, SVG, and PDF.",
+    price: "from ₹199",
+    wa: "https://wa.me/918962890425?text=Hi%2C%20I%20need%20a%20logo%20designed.",
+  },
+  {
+    icon: Megaphone,
+    title: "Meta Ads & Digital Marketing",
+    desc: "Data-driven Facebook and Instagram campaigns that deliver measurable ROI. Audience research, creative strategy, and A/B testing.",
+    price: "from ₹5,000",
+    wa: "https://wa.me/918962890425?text=Hi%2C%20I%20want%20to%20discuss%20Meta%20Ads.",
+  },
+  {
+    icon: Bot,
+    title: "AI Automations & Workflows",
+    desc: "Custom AI-powered automation — GPT chatbots, WhatsApp/Instagram bots, CRM integration, and workflow orchestration for your business.",
+    price: "from ₹12,999",
+    wa: "https://wa.me/918962890425?text=Hi%2C%20I%20need%20AI%20automation%20help.",
+  },
 ];
-
-function TiltCard({ service, index }: { service: any; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [rotateX, setRotateX] = useState(0);
-  const [rotateY, setRotateY] = useState(0);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    
-    const rotateXValue = ((y - centerY) / centerY) * -10;
-    const rotateYValue = ((x - centerX) / centerX) * 10;
-
-    setRotateX(rotateXValue);
-    setRotateY(rotateYValue);
-  };
-
-  const handleMouseLeave = () => {
-    setRotateX(0);
-    setRotateY(0);
-  };
-
-  const handleCTA = () => {
-    window.open(`https://wa.me/918962890425?text=${encodeURIComponent(service.whatsappText)}`, "_blank");
-  };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="perspective-1000 h-full"
-    >
-      <motion.div
-        ref={ref}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        animate={{ rotateX, rotateY }}
-        transition={{ type: "spring", stiffness: 300, damping: 30, mass: 15 }}
-        style={{ transformStyle: "preserve-3d" }}
-        className="h-full glass-panel rounded-3xl p-8 flex flex-col relative group border border-white/5 hover:border-primary/50 transition-colors"
-      >
-        <div 
-          className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
-          style={{ transform: "translateZ(-1px)" }}
-        />
-        
-        <div 
-          className="w-14 h-14 rounded-2xl bg-primary/20 text-primary flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(2,136,209,0.3)] group-hover:scale-110 transition-transform duration-300"
-          style={{ transform: "translateZ(30px)" }}
-        >
-          {service.icon}
-        </div>
-        
-        <h3 
-          className="text-2xl font-bold mb-4 text-foreground"
-          style={{ transform: "translateZ(40px)" }}
-        >
-          {service.title}
-        </h3>
-        
-        <p 
-          className="text-muted-foreground mb-8 flex-grow leading-relaxed"
-          style={{ transform: "translateZ(20px)" }}
-        >
-          {service.description}
-        </p>
-        
-        <div 
-          className="mt-auto pt-6 border-t border-white/10"
-          style={{ transform: "translateZ(30px)" }}
-        >
-          <div className="flex flex-col gap-4">
-            <div className="text-xl font-bold text-secondary">{service.price}</div>
-            <Button 
-              onClick={handleCTA}
-              className="w-full bg-white/10 hover:bg-primary text-white border-0 transition-colors group-hover:shadow-[0_0_20px_rgba(2,136,209,0.4)]"
-            >
-              {service.buttonText}
-            </Button>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-}
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-secondary/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-      
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="text-center mb-16 max-w-3xl mx-auto">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-bold mb-6"
-          >
-            Our <span className="text-gradient">Services</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-muted-foreground"
-          >
-            Comprehensive digital solutions designed to elevate your brand, streamline your operations, and drive explosive growth.
-          </motion.p>
+    <section id="services" className="py-14 md:py-24 bg-background">
+      <div className="container mx-auto px-4 sm:px-6">
+        <FadeIn className="flex flex-col items-center text-center max-w-[540px] mx-auto mb-14">
+          <div className="border border-white/15 py-1 px-4 rounded-lg text-xs font-semibold uppercase tracking-[0.2em] text-white/40 mb-5">
+            Services
+          </div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl xl:text-5xl font-bold tracking-tighter">
+            Everything your brand needs online.
+          </h2>
+          <p className="mt-4 text-sm sm:text-base text-white/45 leading-relaxed">
+            From a first website to complex AI workflows — we build it, you own it.
+          </p>
+        </FadeIn>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {services.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <FadeIn key={s.title} delay={0.05 * i}>
+                <div className="surface p-6 sm:p-8 flex flex-col h-full hover:border-white/15 transition-colors duration-300" data-testid={`card-service-${i}`}>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 border border-white/10 mb-5">
+                    <Icon size={18} className="text-white/70" />
+                  </div>
+                  <h3 className="font-semibold text-white tracking-tight mb-2">{s.title}</h3>
+                  <p className="text-sm text-white/45 leading-relaxed flex-1">{s.desc}</p>
+                  <div className="mt-5 flex items-center justify-between">
+                    <span className="text-xs font-bold text-white/30 uppercase tracking-[0.15em]">{s.price}</span>
+                    <a
+                      href={s.wa}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs font-semibold text-white hover:text-white/70 transition-colors border border-white/15 rounded-full px-4 py-1.5 hover:bg-white/5"
+                      data-testid={`link-service-wa-${i}`}
+                    >
+                      Get a quote
+                    </a>
+                  </div>
+                </div>
+              </FadeIn>
+            );
+          })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-          {services.map((service, index) => (
-            <TiltCard key={index} service={service} index={index} />
-          ))}
-        </div>
+        <FadeIn delay={0.3} className="mt-10 text-center">
+          <p className="text-sm text-white/40">
+            Need something custom?{" "}
+            <a href={WA} target="_blank" rel="noreferrer" className="font-semibold text-white hover:underline">
+              Message Saksham
+            </a>.
+          </p>
+        </FadeIn>
       </div>
     </section>
   );
