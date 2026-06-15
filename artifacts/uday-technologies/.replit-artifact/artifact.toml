@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Uday Technologies"
+version = "1.0.0"
+id = "artifacts/uday-technologies"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24525
+
+[services.development]
+run = "pnpm --filter @workspace/uday-technologies run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/uday-technologies", "run", "build" ]
+publicDir = "artifacts/uday-technologies/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24525"
+BASE_PATH = "/"
