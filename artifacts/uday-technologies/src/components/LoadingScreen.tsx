@@ -56,24 +56,24 @@ export default function LoadingScreen({ onComplete }: Props) {
           className="fixed inset-0 z-[300] flex flex-col items-center justify-center overflow-hidden"
           style={{ background: "#050505" }}
         >
-          {/* Background blobs */}
+          {/* Static background blobs — no JS animation during load */}
           <div className="absolute inset-0 pointer-events-none" aria-hidden>
-            <motion.div
-              animate={{ scale: [1, 1.3, 1], opacity: [0.04, 0.08, 0.04] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            <div
               className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full"
               style={{
                 background: "radial-gradient(circle, rgba(120,80,255,0.8), transparent)",
                 filter: "blur(80px)",
+                opacity: 0.06,
+                transform: "translateZ(0) translateX(-50%) translateY(-50%)",
               }}
             />
-            <motion.div
-              animate={{ scale: [1, 1.2, 1], opacity: [0.03, 0.06, 0.03] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+            <div
               className="absolute top-1/2 left-1/4 w-64 h-64 rounded-full"
               style={{
                 background: "radial-gradient(circle, rgba(60,120,255,0.6), transparent)",
                 filter: "blur(60px)",
+                opacity: 0.045,
+                transform: "translateZ(0)",
               }}
             />
           </div>

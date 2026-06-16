@@ -76,13 +76,17 @@ function SocialProofBadge() {
 }
 
 export default function Hero() {
-  const [isMobile, setIsMobile] = useState(false);
+  // Lazy initialiser — correct value on first render, no layout-shift flash
+  const [isMobile, setIsMobile] = useState<boolean>(
+    () => window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768
+  );
 
   useEffect(() => {
-    const check = () => setIsMobile(window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check, { passive: true });
-    return () => window.removeEventListener("resize", check);
+    const mq = window.matchMedia("(pointer: coarse)");
+    const handle = () => setIsMobile(mq.matches || window.innerWidth < 768);
+    mq.addEventListener("change", handle);
+    window.addEventListener("resize", handle, { passive: true });
+    return () => { mq.removeEventListener("change", handle); window.removeEventListener("resize", handle); };
   }, []);
 
   // Mouse parallax — desktop only
