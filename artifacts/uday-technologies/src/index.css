@@ -266,13 +266,14 @@
   /* Kill the animated film-grain overlay entirely on mobile */
   .grain-overlay { display: none !important; }
 
-  /* Shimmer on the hero headline: freeze it to white — saves a continuous paint */
+  /* Shimmer on the hero headline: freeze it — drop the bg and just set text color */
   .text-shimmer {
     animation: none;
-    background: white;
-    -webkit-text-fill-color: white;
-    background-clip: unset;
+    background: none;
     -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: white;
+    color: white;
   }
 
   /* Glow-pulse & border-rotate are expensive on mobile */
