@@ -260,3 +260,36 @@
   0% { transform: translateY(-100%); }
   100% { transform: translateY(100vh); }
 }
+
+/* ── Mobile performance optimisations ─────────────────── */
+@media (max-width: 767px) {
+  /* Kill the animated film-grain overlay entirely on mobile */
+  .grain-overlay { display: none !important; }
+
+  /* Shimmer on the hero headline: freeze it to white — saves a continuous paint */
+  .text-shimmer {
+    animation: none;
+    background: white;
+    -webkit-text-fill-color: white;
+    background-clip: unset;
+    -webkit-background-clip: unset;
+  }
+
+  /* Glow-pulse & border-rotate are expensive on mobile */
+  .glow-card  { animation: none; }
+  .popular-card-glow { animation: none; }
+}
+
+/* ── Respect system reduced-motion preference ─────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .grain-overlay { display: none !important; }
+}
+
+/* ── Compositor hints for continuously animated elements ── */
+.will-change-transform { will-change: transform; }
+

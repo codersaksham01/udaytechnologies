@@ -41,8 +41,8 @@ function TimelineStep({ s, index, total }: { s: typeof steps[0]; index: number; 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, x: 30, filter: "blur(6px)" }}
-      animate={inView ? { opacity: 1, x: 0, filter: "blur(0px)" } : {}}
+      initial={{ opacity: 0, x: 24 }}
+      animate={inView ? { opacity: 1, x: 0 } : {}}
       transition={{ delay: index * 0.12, duration: 0.8, ease }}
       className="flex gap-6 group"
     >
@@ -123,8 +123,8 @@ export default function Process() {
         <div className="max-w-3xl mx-auto">
           {/* Header */}
           <motion.div
-            initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease }}
             className="mb-14 text-center"

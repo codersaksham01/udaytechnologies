@@ -86,8 +86,8 @@ export default function Founder() {
 
           {/* Right — bio */}
           <motion.div
-            initial={{ opacity: 0, x: 30, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.15, ease }}
             className="flex flex-col justify-center p-7 sm:p-10 md:p-14"

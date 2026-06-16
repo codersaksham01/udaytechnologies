@@ -27,15 +27,12 @@ function Counter({ target, suffix }: { target: number; suffix: string }) {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       const start = performance.now();
-      const duration = 1600;
+      const duration = 1400;
       const isFloat = target % 1 !== 0;
       const raf = (time: number) => {
         const progress = Math.min((time - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        const val = isFloat
-          ? parseFloat((eased * target).toFixed(1))
-          : Math.round(eased * target);
-        setCount(val as number);
+        setCount(isFloat ? parseFloat((eased * target).toFixed(1)) : Math.round(eased * target) as number);
         if (progress < 1) requestAnimationFrame(raf);
       };
       requestAnimationFrame(raf);
@@ -54,32 +51,23 @@ function SocialProofBadge() {
   useEffect(() => {
     const interval = setInterval(() => {
       setVisible(false);
-      setTimeout(() => {
-        setIdx(i => (i + 1) % socialProofMessages.length);
-        setVisible(true);
-      }, 400);
+      setTimeout(() => { setIdx(i => (i + 1) % socialProofMessages.length); setVisible(true); }, 350);
     }, 4000);
     return () => clearInterval(interval);
   }, []);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      transition={{ duration: 0.8, delay: 0.05, ease }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, delay: 0.05, ease }}
       className="mb-9 flex justify-center"
     >
       <div
-        className="inline-flex items-center gap-2.5 rounded-full border border-white/12 px-4 py-2 text-xs font-medium text-white/55 backdrop-blur-sm cursor-default select-none"
+        className="inline-flex items-center gap-2.5 rounded-full border border-white/12 px-4 py-2 text-xs font-medium text-white/55 cursor-default select-none"
         style={{ background: "rgba(255,255,255,0.04)" }}
       >
-        <span
-          style={{
-            opacity: visible ? 1 : 0,
-            transition: "opacity 0.3s ease",
-            whiteSpace: "nowrap",
-          }}
-        >
+        <span style={{ opacity: visible ? 1 : 0, transition: "opacity 0.28s ease", whiteSpace: "nowrap" }}>
           {socialProofMessages[idx]}
         </span>
       </div>
@@ -88,14 +76,25 @@ function SocialProofBadge() {
 }
 
 export default function Hero() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  // Mouse parallax — desktop only
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
-  const springX = useSpring(mouseX, { stiffness: 40, damping: 20 });
-  const springY = useSpring(mouseY, { stiffness: 40, damping: 20 });
-  const blobX = useTransform(springX, [0, 1], [-40, 40]);
-  const blobY = useTransform(springY, [0, 1], [-25, 25]);
+  const springX = useSpring(mouseX, { stiffness: 35, damping: 22 });
+  const springY = useSpring(mouseY, { stiffness: 35, damping: 22 });
+  const blobX = useTransform(springX, [0, 1], [-30, 30]);
+  const blobY = useTransform(springY, [0, 1], [-20, 20]);
 
   function handleMouseMove(e: React.MouseEvent) {
+    if (isMobile) return;
     mouseX.set(e.clientX / window.innerWidth);
     mouseY.set(e.clientY / window.innerHeight);
   }
@@ -105,9 +104,8 @@ export default function Hero() {
       className="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden pt-16"
       onMouseMove={handleMouseMove}
     >
-      {/* ── Rich gradient background ─────────────────────────── */}
+      {/* ── Background gradients (static — no JS animation) ── */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        {/* Base gradient mesh */}
         <div
           className="absolute inset-0"
           style={{
@@ -117,101 +115,114 @@ export default function Hero() {
               radial-gradient(ellipse 50% 40% at 15% 70%, rgba(80,40,180,0.10) 0%, transparent 50%),
               radial-gradient(ellipse 70% 60% at 50% 100%, rgba(30,30,80,0.3) 0%, transparent 60%)
             `,
+            transform: "translateZ(0)",
           }}
         />
 
-        {/* Moving blobs tied to mouse */}
-        <motion.div style={{ x: blobX, y: blobY }} className="absolute inset-0">
-          {/* Large center blob */}
-          <div
-            className="absolute"
-            style={{
-              width: 800,
-              height: 600,
-              top: "-10%",
-              left: "10%",
-              background: "radial-gradient(ellipse, rgba(100,60,255,0.09) 0%, transparent 70%)",
-              filter: "blur(60px)",
-              animation: "blob-morph-1 20s ease-in-out infinite",
-            }}
-          />
-          {/* Right blob */}
-          <div
-            className="absolute"
-            style={{
-              width: 500,
-              height: 500,
-              top: "20%",
-              right: "0%",
-              background: "radial-gradient(ellipse, rgba(40,100,220,0.07) 0%, transparent 70%)",
-              filter: "blur(70px)",
-              animation: "blob-morph-2 25s ease-in-out infinite",
-            }}
-          />
-          {/* Bottom left blob */}
-          <div
-            className="absolute"
-            style={{
-              width: 400,
-              height: 400,
-              bottom: "5%",
-              left: "5%",
-              background: "radial-gradient(ellipse, rgba(120,50,200,0.06) 0%, transparent 70%)",
-              filter: "blur(60px)",
-              animation: "blob-morph-3 22s ease-in-out infinite",
-            }}
-          />
-        </motion.div>
+        {/* Moving blobs — desktop only, promote to own GPU layer */}
+        {!isMobile && (
+          <motion.div style={{ x: blobX, y: blobY }} className="absolute inset-0" aria-hidden>
+            <div
+              className="absolute"
+              style={{
+                width: 700, height: 550, top: "-10%", left: "10%",
+                background: "radial-gradient(ellipse, rgba(100,60,255,0.09) 0%, transparent 70%)",
+                filter: "blur(55px)",
+                animation: "blob-morph-1 20s ease-in-out infinite",
+                willChange: "transform, border-radius",
+                transform: "translateZ(0)",
+              }}
+            />
+            <div
+              className="absolute"
+              style={{
+                width: 450, height: 450, top: "20%", right: "0%",
+                background: "radial-gradient(ellipse, rgba(40,100,220,0.07) 0%, transparent 70%)",
+                filter: "blur(60px)",
+                animation: "blob-morph-2 25s ease-in-out infinite",
+                willChange: "transform, border-radius",
+                transform: "translateZ(0)",
+              }}
+            />
+            <div
+              className="absolute"
+              style={{
+                width: 350, height: 350, bottom: "5%", left: "5%",
+                background: "radial-gradient(ellipse, rgba(120,50,200,0.06) 0%, transparent 70%)",
+                filter: "blur(55px)",
+                animation: "blob-morph-3 22s ease-in-out infinite",
+                willChange: "transform, border-radius",
+                transform: "translateZ(0)",
+              }}
+            />
+          </motion.div>
+        )}
 
-        {/* Dot grid */}
+        {/* Static light gradient — works on both mobile and desktop */}
         <div
-          className="absolute inset-0 opacity-[0.055]"
+          className="absolute inset-0"
           style={{
-            backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)",
-            backgroundSize: "44px 44px",
-            maskImage: "radial-gradient(ellipse 75% 70% at 50% 50%, black 20%, transparent 100%)",
+            background: "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(100,60,220,0.10) 0%, transparent 70%)",
+            transform: "translateZ(0)",
           }}
         />
 
-        {/* Top-bottom gradient vignette */}
+        {/* Dot grid — desktop only */}
+        {!isMobile && (
+          <div
+            className="absolute inset-0 opacity-[0.05]"
+            style={{
+              backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)",
+              backgroundSize: "44px 44px",
+              maskImage: "radial-gradient(ellipse 75% 70% at 50% 50%, black 20%, transparent 100%)",
+              transform: "translateZ(0)",
+            }}
+          />
+        )}
+
+        {/* Vignette */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent via-40% to-black/40" />
 
         {/* Horizontal light streak */}
         <div
           className="absolute left-0 right-0 h-px top-1/3 opacity-[0.06]"
-          style={{ background: "linear-gradient(90deg, transparent 0%, rgba(120,80,255,0.8) 30%, white 50%, rgba(80,120,255,0.8) 70%, transparent 100%)" }}
+          style={{ background: "linear-gradient(90deg, transparent 0%, rgba(120,80,255,0.8) 30%, white 50%, rgba(80,120,255,0.8) 70%, transparent 100%)", transform: "translateZ(0)" }}
         />
       </div>
 
-      {/* ── Orbit particles ── */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" aria-hidden>
-        {[{ r: 200, size: 5, dur: 10, del: 0, color: "rgba(140,90,255,0.5)" },
-          { r: 290, size: 4, dur: 16, del: -5, color: "rgba(80,140,255,0.4)" },
-          { r: 360, size: 3, dur: 22, del: -9, color: "rgba(180,120,255,0.3)" }].map((o, i) => (
+      {/* Orbit particles — desktop only */}
+      {!isMobile && (
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" aria-hidden>
+          {[
+            { r: 200, size: 5, dur: 10, del: 0, color: "rgba(140,90,255,0.5)" },
+            { r: 290, size: 4, dur: 16, del: -5, color: "rgba(80,140,255,0.4)" },
+            { r: 360, size: 3, dur: 22, del: -9, color: "rgba(180,120,255,0.3)" },
+          ].map((o, i) => (
             <div
               key={i}
               style={{
                 position: "absolute",
-                width: o.size,
-                height: o.size,
+                width: o.size, height: o.size,
                 borderRadius: "50%",
                 background: o.color,
-                boxShadow: `0 0 8px ${o.color}`,
+                boxShadow: `0 0 6px ${o.color}`,
                 animation: `orbit ${o.dur}s ${o.del}s linear infinite`,
                 transform: `rotate(${i * 120}deg) translateX(${o.r}px) rotate(${-i * 120}deg)`,
+                willChange: "transform",
               }}
             />
           ))}
-      </div>
+        </div>
+      )}
 
-      {/* ── Content ─────────────────────────────────────────── */}
+      {/* ── Content ── */}
       <div className="container mx-auto px-4 sm:px-6 relative z-10 flex flex-col items-center">
         {/* Agency pill */}
         <motion.div
-          initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.8, ease }}
-          className="border border-white/15 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/35 mb-7 backdrop-blur-sm"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease }}
+          className="border border-white/15 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/35 mb-7"
         >
           Web · App · AI · Digital Agency — India
         </motion.div>
@@ -221,9 +232,9 @@ export default function Hero() {
 
         {/* Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 24, filter: "blur(14px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 1.1, delay: 0.12, ease }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.1, ease }}
           className="text-4xl sm:text-6xl md:text-7xl xl:text-8xl font-bold tracking-tighter leading-[1.04] max-w-4xl"
         >
           Build digital
@@ -234,9 +245,9 @@ export default function Hero() {
 
         {/* Sub */}
         <motion.p
-          initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.9, delay: 0.24, ease }}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease }}
           className="mt-7 text-base sm:text-lg text-white/40 max-w-xl leading-relaxed"
         >
           Custom websites, mobile apps, e-commerce stores, and AI automation — built fast, priced honestly, with code you own. Starting from{" "}
@@ -245,28 +256,23 @@ export default function Hero() {
 
         {/* CTAs */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.36, ease }}
+          transition={{ duration: 0.7, delay: 0.3, ease }}
           className="mt-10 flex flex-col sm:flex-row gap-3 justify-center"
         >
           <a
             href={WA}
             target="_blank"
             rel="noreferrer"
-            className="group relative inline-flex justify-center items-center h-12 px-7 rounded-full text-black text-sm font-semibold overflow-hidden transition-all duration-300 hover:scale-[1.04]"
-            style={{
-              background: "white",
-              boxShadow: "0 0 0 rgba(255,255,255,0)",
-            }}
-            onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 40px rgba(255,255,255,0.22)")}
-            onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 0 0 rgba(255,255,255,0)")}
+            className="inline-flex justify-center items-center h-12 px-7 rounded-full text-black text-sm font-semibold transition-all duration-300 hover:scale-[1.04] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]"
+            style={{ background: "white" }}
           >
             Free Consultation
           </a>
           <button
             onClick={() => document.querySelector("#services")?.scrollIntoView({ behavior: "smooth" })}
-            className="inline-flex justify-center items-center h-12 px-7 rounded-full border border-white/18 text-white text-sm font-semibold hover:bg-white/6 hover:border-white/28 transition-all duration-300 hover:scale-[1.02] backdrop-blur-sm"
+            className="inline-flex justify-center items-center h-12 px-7 rounded-full border border-white/18 text-white text-sm font-semibold hover:bg-white/6 hover:border-white/28 transition-all duration-300 hover:scale-[1.02]"
           >
             See Services
           </button>
@@ -274,17 +280,17 @@ export default function Hero() {
 
         {/* Stats */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 0.5 }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.45 }}
           className="mt-20 grid grid-cols-2 sm:grid-cols-4 gap-x-10 gap-y-7"
         >
           {stats.map(({ value, suffix, label }, i) => (
             <motion.div
               key={label}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 + i * 0.1, duration: 0.6, ease }}
+              transition={{ delay: 0.45 + i * 0.08, duration: 0.5, ease }}
               className="flex flex-col items-center"
             >
               <span className="text-2xl font-bold text-white tracking-tight">
@@ -301,15 +307,14 @@ export default function Hero() {
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 1 }}
+        transition={{ delay: 1.4, duration: 1 }}
       >
         <motion.div
-          animate={{ y: [0, 9, 0] }}
+          animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-          className="flex flex-col items-center gap-1"
+          style={{ willChange: "transform" }}
         >
-          <div className="w-px h-10 bg-gradient-to-b from-transparent via-white/25 to-transparent" />
-          <div className="w-1 h-1 rounded-full bg-white/25" />
+          <div className="w-px h-10 bg-gradient-to-b from-transparent via-white/22 to-transparent" />
         </motion.div>
       </motion.div>
     </section>

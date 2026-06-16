@@ -204,9 +204,9 @@ export default function Navbar() {
                     onClick={() => scrollTo(l.href)}
                     className="group flex items-end gap-4 py-4 text-left w-full border-b focus:outline-none"
                     style={{ borderColor: "rgba(255,255,255,0.05)" }}
-                    initial={{ opacity: 0, rotateX: -30, y: 30, filter: "blur(6px)" }}
-                    animate={{ opacity: 1, rotateX: 0, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, rotateX: 20, y: -20, filter: "blur(4px)" }}
+                    initial={{ opacity: 0, rotateX: -25, y: 24 }}
+                    animate={{ opacity: 1, rotateX: 0, y: 0 }}
+                    exit={{ opacity: 0, rotateX: 15, y: -16 }}
                     transition={{ delay: i * 0.07, duration: 0.55, ease }}
                     whileHover={{ x: 6 }}
                     whileTap={{ scale: 0.98 }}

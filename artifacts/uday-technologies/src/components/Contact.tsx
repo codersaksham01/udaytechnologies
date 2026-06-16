@@ -63,25 +63,21 @@ export default function Contact() {
 
   return (
     <section className="py-14 md:py-24 relative overflow-hidden bg-background">
-      {/* Blobs */}
-      <motion.div
-        animate={{ scale: [1, 1.2, 1], opacity: [0.04, 0.08, 0.04] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      {/* Static background blobs — no JS animation, just CSS */}
+      <div
         className="absolute top-0 right-0 -m-40 w-[600px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(120,80,255,0.8), transparent)", filter: "blur(100px)" }}
+        style={{ background: "radial-gradient(circle, rgba(120,80,255,0.8), transparent)", filter: "blur(100px)", opacity: 0.055, willChange: "auto", transform: "translateZ(0)" }}
       />
-      <motion.div
-        animate={{ scale: [1, 1.15, 1], opacity: [0.03, 0.06, 0.03] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+      <div
         className="absolute bottom-0 left-0 -m-40 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(40,80,200,0.6), transparent)", filter: "blur(100px)" }}
+        style={{ background: "radial-gradient(circle, rgba(40,80,200,0.6), transparent)", filter: "blur(100px)", opacity: 0.04, willChange: "auto", transform: "translateZ(0)" }}
       />
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
         {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease }}
           className="text-center max-w-2xl mx-auto mb-14"
@@ -97,8 +93,8 @@ export default function Contact() {
 
         {/* ── Primary WhatsApp CTA ── */}
         <motion.div
-          initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease, delay: 0.05 }}
           className="max-w-2xl mx-auto mb-8"
@@ -197,8 +193,8 @@ export default function Contact() {
         {/* ── Contact form ── */}
         <motion.form
           onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease, delay: 0.1 }}
           className="max-w-2xl mx-auto flex flex-col gap-5 rounded-2xl border border-white/10 p-6 sm:p-8"

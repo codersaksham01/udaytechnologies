@@ -7,8 +7,8 @@ const ease = [0.16, 1, 0.3, 1];
 function FadeIn({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
-      initial={{ filter: "blur(6px)", translateY: -10, opacity: 0 }}
-      whileInView={{ filter: "blur(0px)", translateY: 0, opacity: 1 }}
+      initial={{ y: 14, opacity: 0 }}
+      whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true }}
       transition={{ delay, duration: 0.9, ease }}
       className={className}

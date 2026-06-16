@@ -68,8 +68,8 @@ export default function WhyUs() {
       <div className="container mx-auto px-4 sm:px-6">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease }}
           className="text-center mb-12 max-w-2xl mx-auto"
@@ -87,8 +87,8 @@ export default function WhyUs() {
         <div className="max-w-3xl mx-auto">
           <motion.div
             ref={ref}
-            initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
-            animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+            initial={{ opacity: 0, y: 24 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, ease }}
             className="rounded-2xl overflow-hidden border border-white/10"
             style={{ background: "rgba(8,6,16,0.8)" }}

@@ -51,7 +51,7 @@ export default function LoadingScreen({ onComplete }: Props) {
         <motion.div
           key="loader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.04, filter: "blur(6px)" }}
+          exit={{ opacity: 0, scale: 1.03 }}
           transition={{ duration: 0.7, ease }}
           className="fixed inset-0 z-[300] flex flex-col items-center justify-center overflow-hidden"
           style={{ background: "#050505" }}
@@ -80,8 +80,8 @@ export default function LoadingScreen({ onComplete }: Props) {
 
           {/* Logo */}
           <motion.div
-            initial={{ opacity: 0, y: 20, filter: "blur(12px)", scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
+            initial={{ opacity: 0, y: 20, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.9, ease }}
             className="flex flex-col items-center gap-5 mb-14"
           >
